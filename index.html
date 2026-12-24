@@ -1,0 +1,92 @@
+HTML
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roshan Racing</title>
+<style>
+body {
+  margin: 0;
+  background: #222;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+}
+h2 { color: #00ff88; }
+canvas {
+  background: #555;
+  width: 95%;
+  max-width: 400px;
+  height: 500px;
+  border: 3px solid white;
+}
+button {
+  padding: 15px 30px;
+  margin: 8px;
+  font-size: 20px;
+  background: #00aa55;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+<h2>ROSHAN RACING 🏎️</h2>
+<p>3D Style Car Racing</p>
+<canvas id="game" width="400" height="500"></canvas>
+<br>
+<button onclick="move(-1)">⬅️ LEFT</button>
+<button onclick="move(1)">RIGHT ➡️</button>
+<button onclick="start()">START</button>
+<script>
+const c = document.getElementById("game");
+const ctx = c.getContext("2d");
+let car = 180;
+let road = 0;
+let running = false;
+let enemies = [];
+
+function move(n) {
+  car += n * 35;
+  car = Math.max(70, Math.min(290, car));
+}
+function start() {
+  running = true;
+  enemies = [];
+  car = 180;
+  road = 0;
+  draw();
+}
+function draw() {
+  ctx.clearRect(0,0,400,500);
+  ctx.fillStyle="#228822";
+  ctx.fillRect(0,0,400,500);
+  ctx.fillStyle="#444";
+  ctx.fillRect(50,0,300,500);
+  ctx.strokeStyle="white";
+  ctx.lineWidth=5;
+  ctx.setLineDash([35,25]);
+  ctx.lineDashOffset=-road;
+  ctx.beginPath();
+  ctx.moveTo(150,0);
+  ctx.lineTo(150,500);
+  ctx.moveTo(250,0);
+  ctx.lineTo(250,500);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle="red";
+  ctx.fillRect(car,400,45,75);
+  ctx.fillStyle="lightblue";
+  ctx.fillRect(car+8,410,29,20);
+  ctx.fillStyle="black";
+  ctx.fillRect(car-5,415,8,20);
+  ctx.fillRect(car+42,415,8,20);
+  road += 5;
+  if(running) requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
